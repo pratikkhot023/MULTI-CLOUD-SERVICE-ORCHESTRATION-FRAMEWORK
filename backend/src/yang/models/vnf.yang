@@ -1,0 +1,79 @@
+module vnf {
+  namespace "urn:multi-cloud:vnf";
+  prefix vnf;
+
+  organization
+    "Multi-Cloud Orchestrator";
+
+  description
+    "Sample VNF definition capturing compute, networking and scaling attributes.";
+
+  revision 2024-11-19 {
+    description "Initial version";
+  }
+
+  container vnf-spec {
+    leaf name {
+      type string;
+      description "Unique name of the VNF";
+    }
+
+    leaf cloud {
+      type enumeration {
+        enum aws;
+        enum azure;
+        enum openstack;
+      }
+      description "Target cloud provider";
+    }
+
+    container resources {
+      leaf cpu_cores {
+        type uint8;
+        default 2;
+      }
+      leaf memory_gb {
+        type uint8;
+        default 4;
+      }
+      leaf storage_gb {
+        type uint16;
+        default 50;
+      }
+      leaf region {
+        type string;
+      }
+    }
+
+    container networking {
+      leaf vpc_id {
+        type string;
+      }
+      leaf subnet_id {
+        type string;
+      }
+      leaf security_group {
+        type string;
+      }
+    }
+
+    container scaling {
+      leaf min_instances {
+        type uint8;
+        default 1;
+      }
+      leaf max_instances {
+        type uint8;
+        default 3;
+      }
+      leaf cpu_threshold {
+        type uint8;
+        default 70;
+      }
+      leaf memory_threshold {
+        type uint8;
+        default 75;
+      }
+    }
+  }
+}
